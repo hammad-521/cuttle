@@ -1,7 +1,7 @@
 {
   "name": "cuttle",
   "description": "The deepest card game under the sea",
-  "version": "10.6.2",
+  "version": "10.6.3",
   "dependencies": {
     "chart.js": "4.4",
     "connect-redis": "3.0.2",
@@ -73,18 +73,18 @@
     "docker:nuke": "docker rmi $(docker images -f=\"reference=cuttle*\" -q --no-trunc) || true; npm run docker:clean",
     "docker:start": "docker compose -f ./docker/docker-compose.yml up",
     "docker:stop": "docker compose -f ./docker/docker-compose.yml down",
-    "start:serve": "vite preview",
-    "start:client": "vite --host",
-    "start:client:gamestate": "cross-env VITE_USE_GAMESTATE_API=true vite --host",
-    "start:server": "node app.js",
-    "start:server:gamestate": "cross-env VITE_USE_GAMESTATE_API=true node app.js",
-    "start:preview": "npm run build;npm run start:server",
-    "start:devtools": "npx vue-devtools",
-    "start:dev": "concurrently \"npm run start:client\" \"npm run start:server\" \"npm run start:devtools\"",
-    "start:dev:gamestate": "concurrently \"npm run start:client:gamestate\" \"npm run start:server:gamestate\" \"npm run start:devtools\"",
-    "start": "node app.js",
-    "build": "vite build",
-    "build:gamestate": "cross-env VITE_USE_GAMESTATE_API=true vite build",
+    "start:serve": "node init && vite preview",
+    "start:client": "node init && vite --host",
+    "start:client:gamestate": "node init && cross-env VITE_USE_GAMESTATE_API=true vite --host",
+    "start:server": "node init && node app.js",
+    "start:server:gamestate": "node init && cross-env VITE_USE_GAMESTATE_API=true node app.js",
+    "start:preview": "node init && npm run build;npm run start:server",
+    "start:devtools": "node init && npx vue-devtools",
+    "start:dev": "node init && concurrently \"npm run start:client\" \"npm run start:server\" \"npm run start:devtools\"",
+    "start:dev:gamestate": "node init && concurrently \"npm run start:client:gamestate\" \"npm run start:server:gamestate\" \"npm run start:devtools\"",
+    "start": "node init && node app.js",
+    "build": "node init && vite build",
+    "build:gamestate": "node init && cross-env VITE_USE_GAMESTATE_API=true vite build",
     "e2e:client": "cypress run",
     "e2e:client:gamestate": "cypress run --env CYPRESS_USE_GAMESTATE_API=true",
     "e2e:gui": "cypress open",
@@ -102,6 +102,6 @@
     "version:patch": "npm version patch",
     "version:minor": "npm version minor",
     "version:major": "npm version major",
-    "build-storybook": "storybook build"
+    "build-storybook": "node init && storybook build"
   }
 }
